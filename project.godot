@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Jam Template"
+config/name="GWJ 100"
 run/main_scene="uid://d0pwau4w45s2f"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
