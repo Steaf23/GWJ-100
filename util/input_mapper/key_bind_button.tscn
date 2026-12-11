@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cvaaipvospi3t"]
+
+[ext_resource type="Script" uid="uid://ct1s1d1c472rg" path="res://util/input_mapper/key_bind_button.gd" id="1_mmslc"]
+[ext_resource type="Texture2D" uid="uid://blt7dfh0gg5yt" path="res://util/input_mapper/key_button.png" id="2_ek4dc"]
+[ext_resource type="Texture2D" uid="uid://ys228f0n6e61" path="res://util/input_mapper/reset.png" id="3_53mvp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_aaghc"]
+font_color = Color(0.196078, 0.196078, 0.196078, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_w8dxm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cmleb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xvrmx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_clkrh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_so6ls"]
+
+[node name="KeyRebindButton" type="MarginContainer" unique_id=2096050150]
+offset_right = 84.0
+offset_bottom = 16.0
+mouse_filter = 2
+script = ExtResource("1_mmslc")
+
+[node name="Button" type="Button" parent="." unique_id=1526179062]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1354459484]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer" unique_id=1860904582]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/HBox" unique_id=1161726541]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Button" type="NinePatchRect" parent="MarginContainer/HBox/MarginContainer2" unique_id=1922923901]
+layout_mode = 2
+texture = ExtResource("2_ek4dc")
+region_rect = Rect2(0, 0, 16, 16)
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 7
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBox/MarginContainer2" unique_id=1774130505]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="Key" type="Label" parent="MarginContainer/HBox/MarginContainer2/MarginContainer" unique_id=986179242]
+unique_name_in_owner = true
+layout_mode = 2
+text = "W"
+label_settings = SubResource("LabelSettings_aaghc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/HBox" unique_id=1360227974]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Move Left"
+label_settings = SubResource("LabelSettings_w8dxm")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBox" unique_id=525847992]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 0
+
+[node name="Reset" type="Button" parent="MarginContainer/HBox/MarginContainer" unique_id=448813326]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cmleb")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_xvrmx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_clkrh")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_so6ls")
+icon = ExtResource("3_53mvp")
+
+[connection signal="pressed" from="MarginContainer/HBox/MarginContainer/Reset" to="." method="_on_reset_pressed"]
