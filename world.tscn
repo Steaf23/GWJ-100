@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dkahiflksuivj"]
+
+[ext_resource type="Script" uid="uid://c2rbcr750wjlh" path="res://camera_pivot.gd" id="1_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://cphaiddeerq3s" path="res://podium.tscn" id="2_fj7yv"]
+[ext_resource type="Script" uid="uid://d0a070o7ihmka" path="res://position_spawner.gd" id="2_tlwt5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_f3sb7"]
+sky_material = SubResource("ProceduralSkyMaterial_gv5m4")
+
+[sub_resource type="Environment" id="Environment_fj7yv"]
+background_mode = 2
+sky = SubResource("Sky_f3sb7")
+
+[sub_resource type="BoxMesh" id="BoxMesh_gv5m4"]
+
+[node name="World" type="Node3D" unique_id=1131225675]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=884792620]
+environment = SubResource("Environment_fj7yv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=586081753]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1219546111]
+mesh = SubResource("BoxMesh_gv5m4")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=733076538]
+script = ExtResource("1_tlwt5")
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1557014583]
+transform = Transform3D(1, 0, 0, 0, 0.89775586, 0.44049338, 0, -0.44049338, 0.89775586, 0, 4.782756, 15.269714)
+current = true
+fov = 51.4
+size = 11.5965805
+
+[node name="PositionSpawner" type="Node" parent="." unique_id=1548881726]
+script = ExtResource("2_tlwt5")
+radius = 10
+
+[node name="Positions" type="Node3D" parent="." unique_id=1678556480]
+unique_name_in_owner = true
+
+[node name="Podium" type="Node3D" parent="Positions" unique_id=1884271142 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[node name="Podium2" type="Node3D" parent="Positions" unique_id=213134842 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8778524, 0, 8.09017)
+
+[node name="Podium3" type="Node3D" parent="Positions" unique_id=868505819 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.510565, 0, 3.09017)
+
+[node name="Podium4" type="Node3D" parent="Positions" unique_id=1199524101 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.510565, 0, -3.09017)
+
+[node name="Podium5" type="Node3D" parent="Positions" unique_id=706486193 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8778524, 0, -8.09017)
+
+[node name="Podium6" type="Node3D" parent="Positions" unique_id=910526470 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2246064e-15, 0, -10)
+
+[node name="Podium7" type="Node3D" parent="Positions" unique_id=1024737703 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8778524, 0, -8.09017)
+
+[node name="Podium8" type="Node3D" parent="Positions" unique_id=908139437 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.510565, 0, -3.09017)
+
+[node name="Podium9" type="Node3D" parent="Positions" unique_id=1917931500 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.510565, 0, 3.09017)
+
+[node name="Podium10" type="Node3D" parent="Positions" unique_id=1836243735 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8778524, 0, 8.09017)
