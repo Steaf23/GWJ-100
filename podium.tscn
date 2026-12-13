@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://cphaiddeerq3s"]
 
+[ext_resource type="Script" uid="uid://17ssoc2lowln" path="res://podium.gd" id="1_hqaaq"]
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_7hs0m"]
 top_radius = 0.3
 bottom_radius = 0.35
 height = 0.25
 
 [node name="Podium" type="Node3D" unique_id=1884271142]
+script = ExtResource("1_hqaaq")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1090768335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026817739, 0)
