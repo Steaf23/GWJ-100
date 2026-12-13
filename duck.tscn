@@ -32,7 +32,7 @@ height = 1.3945313
 script = ExtResource("1_r8k62")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1826361046]
-transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.24936676, 0)
+transform = Transform3D(0.75, 0, 0, 0, -3.278354e-08, -0.75, 0, 0.75, -3.278354e-08, 0, 0.24936676, 0)
 mesh = SubResource("CapsuleMesh_1g8an")
 
 [node name="Outline" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1841791838]
@@ -40,7 +40,7 @@ unique_name_in_owner = true
 mesh = SubResource("ArrayMesh_v1dtq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2012075212]
-transform = Transform3D(0.75, 0, 0, 0, -3.278354e-08, -0.75, 0, 0.75, -3.278354e-08, 0, 0.24936676, 0)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.24936676, 0)
 shape = SubResource("CapsuleShape3D_v1dtq")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=483034867]

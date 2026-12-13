@@ -16,9 +16,10 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	$MarginContainer/TextureRect.position = screen_pos()
 	
-	#var next_pos = navigation_agent.get_next_path_position()
-	#if next_pos != global_position:
-	#	look_at(navigation_agent.get_next_path_position())
+	var next_pos = navigation_agent.get_next_path_position()
+	next_pos.y = global_position.y
+	if next_pos != global_position:
+		look_at(next_pos)
 
 
 func go_to_podium() -> void:
