@@ -9,7 +9,7 @@ signal pre_select_duck()
 @onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
 var physics_delta: float
 
-var prev_pos: Vector3 = global_position
+var prev_pos: Vector3 = Vector3.ZERO
 
 var move_onto_podium: bool = false
 var data: DuckData = null
@@ -40,7 +40,7 @@ func _process(_delta: float) -> void:
 	var next_pos = navigation_agent.get_next_path_position()
 	next_pos.y = global_position.y
 	if next_pos != global_position:
-		look_at(global_position + prev_pos.direction_to(global_position))
+		look_at(global_position + global_position.direction_to(prev_pos))
 
 
 func go_to_podium() -> void:

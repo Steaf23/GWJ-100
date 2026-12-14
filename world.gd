@@ -1,5 +1,7 @@
+class_name World
 extends Node3D
 
+var level: String = "test.json"
 
 var is_day = false:
 	set(value):
@@ -22,7 +24,7 @@ var king: Duck = null
 
 #FIXME: remove temp code
 func _ready() -> void:
-	load_level(LevelData.from_file("test.json"))
+	load_level(LevelData.from_file(level))
 	
 
 func load_level(level: LevelData) -> void:
@@ -85,12 +87,16 @@ func _on_duck_select(duck: Duck) -> void:
 	
 	duck.selected = true
 	%SpeechBubble.set_text(duck.data.hint)
-		
-
-func _on_button_pressed() -> void:
-	is_day = not is_day
-		
+	
 		
 func move_ducks_to_podium() -> void:
 	for duck in $Ducks.get_children():
 		duck.go_to_podium()
+
+
+func _on_pass_time_pressed() -> void:
+	is_day = not is_day
+	
+	
+func _on_menu_button_pressed() -> void:
+	LevelManager.level_select()

@@ -1,6 +1,7 @@
 extends HBoxContainer
 
 @export var bus: StringName = &""
+@export var show_label: bool = true
 
 @onready var label = $Label
 @onready var slider = $HSlider
@@ -10,6 +11,8 @@ extends HBoxContainer
 func _ready():
 	update_slider(slider.value)
 	testSound.bus = bus
+	if not show_label:
+		$Label.hide()
 
 
 func update_slider(value):

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="GWJ 100"
-run/main_scene="uid://dkahiflksuivj"
+run/main_scene="uid://4hxdqr8ls1d4"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://jryvb3ylhgma"
 
 SoundManager="*uid://cq3koyw3pjovp"
 KeyActions="*uid://br1o7tsgmavap"
+LevelManager="*uid://d3qfkopuw8c1u"
 
 [display]
 
@@ -42,3 +43,4 @@ rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 anti_aliasing/quality/msaa_3d=1
+environment/defaults/default_clear_color=Color(0.30980393, 0.68235296, 0.34509805, 1)
