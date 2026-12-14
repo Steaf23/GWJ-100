@@ -1,3 +1,4 @@
+class_name Duck
 extends Node3D
 
 signal finished_move_podium()
@@ -8,6 +9,7 @@ signal finished_move_podium()
 var physics_delta: float
 
 var move_onto_podium: bool = false
+var data: DuckData = null
 
 func _ready() -> void:
 	%Outline.visible = false

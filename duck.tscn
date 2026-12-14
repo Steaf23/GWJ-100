@@ -30,6 +30,7 @@ height = 1.3945313
 
 [node name="Duck" type="CharacterBody3D" unique_id=1046121730]
 script = ExtResource("1_r8k62")
+movement_speed = 6.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1826361046]
 transform = Transform3D(0.75, 0, 0, 0, -3.278354e-08, -0.75, 0, 0.75, -3.278354e-08, 0, 0.24936676, 0)

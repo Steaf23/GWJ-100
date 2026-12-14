@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://cdn3ysrqmfycg" path="res://pond_edited.tscn" id="2_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://cphaiddeerq3s" path="res://podium.tscn" id="2_fj7yv"]
 [ext_resource type="Script" uid="uid://d0a070o7ihmka" path="res://position_spawner.gd" id="2_tlwt5"]
-[ext_resource type="PackedScene" uid="uid://2yxweqyamjyv" path="res://duck.tscn" id="3_036b0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -113,7 +112,7 @@ size = 11.5965805
 near = 0.1
 far = 100.0
 
-[node name="PositionSpawner" type="Node" parent="." unique_id=1548881726]
+[node name="PodiumSpawner" type="Node" parent="." unique_id=1548881726]
 script = ExtResource("2_tlwt5")
 count = 8
 radius = 1.5
@@ -135,30 +134,34 @@ navigation_mesh = SubResource("NavigationMesh_036b0")
 radius = 1.0
 
 [node name="Ducks" type="Node3D" parent="." unique_id=350259964]
+unique_name_in_owner = true
 
-[node name="Duck" parent="Ducks" unique_id=982251583 node_paths=PackedStringArray("desired_podium") instance=ExtResource("3_036b0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8566062, 0, -5.707518)
-desired_podium = NodePath("../../Positions/Podium")
+[node name="SpawnPositions" type="Node3D" parent="." unique_id=1053144136]
+unique_name_in_owner = true
 
-[node name="Duck2" parent="Ducks" unique_id=1046121730 node_paths=PackedStringArray("desired_podium") instance=ExtResource("3_036b0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1417756, 0, -7.2919483)
-desired_podium = NodePath("../../Positions/Podium3")
+[node name="Marker3D7" type="Marker3D" parent="SpawnPositions" unique_id=1019104246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7347593, 0, -6.9633713)
 
-[node name="Duck3" parent="Ducks" unique_id=687474648 node_paths=PackedStringArray("desired_podium") instance=ExtResource("3_036b0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.29995, 0, -5.707518)
-desired_podium = NodePath("../../Positions/Podium7")
+[node name="Marker3D3" type="Marker3D" parent="SpawnPositions" unique_id=45766225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5267115, 0, -5.72371)
 
-[node name="Duck4" parent="Ducks" unique_id=1215101231 node_paths=PackedStringArray("desired_podium") instance=ExtResource("3_036b0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37577486, 0, -5.082396)
-desired_podium = NodePath("../../Positions/Podium4")
+[node name="Marker3D2" type="Marker3D" parent="SpawnPositions" unique_id=1980035506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3752046, 0, -7.7186646)
 
-[node name="Duck5" parent="Ducks" unique_id=1112531403 node_paths=PackedStringArray("desired_podium") instance=ExtResource("3_036b0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7508435, 0, -6.866779)
-desired_podium = NodePath("../../Positions/Podium8")
+[node name="Marker3D2" type="Marker3D" parent="SpawnPositions/Marker3D2" unique_id=1104859521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.022436, 0, 1.1863337)
 
-[node name="Duck6" parent="Ducks" unique_id=1195944675 node_paths=PackedStringArray("desired_podium") instance=ExtResource("3_036b0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.391368, 0, -7.631569)
-desired_podium = NodePath("../../Positions/Podium5")
+[node name="Marker3D" type="Marker3D" parent="SpawnPositions" unique_id=45174524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7545266, 0, -5.804558)
+
+[node name="Marker3D6" type="Marker3D" parent="SpawnPositions" unique_id=1714242160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6529441, 0, -5.271555)
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnPositions" unique_id=1826861682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3715024, 0, -7.578377)
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnPositions" unique_id=1429201233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2745452, 0, -7.7186646)
 
 [node name="Positions" type="Node3D" parent="." unique_id=1678556480]
 unique_name_in_owner = true

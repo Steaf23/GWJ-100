@@ -1,0 +1,17 @@
+[
+	{
+		"duck": "knight",
+		"hint": "I want to sit on 0",
+		"seat": 0,
+		"is_king": true
+	},
+	{
+		"duck": "jester",
+		"hint": "I want sit next to the king",
+		"seat": 1,
+	},
+	{
+		"duck": "bard",
+		"seat": 2,
+	},
+]
