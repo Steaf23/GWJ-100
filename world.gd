@@ -1,7 +1,20 @@
 extends Node3D
 
 
-var is_day = false
+var is_day = false:
+	set(value):
+		is_day = value
+		if is_day:
+			move_ducks_to_podium()
+			$TimeTransition.play("day")
+			for duck in %Ducks.get_children():
+				duck.selected = false
+		else:
+			# FIXME: remove temp code
+			get_tree().reload_current_scene()
+			$TimeTransition.play("night")
+		
+		%TextContainer.visible = not is_day
 
 var duck_spawns: Array[Vector3] = []
 var king: Duck = null
@@ -56,21 +69,26 @@ func add_duck(data: DuckData) -> Duck:
 	var duck: Duck = preload("res://duck.tscn").instantiate()
 	duck.desired_podium = duck_podium
 	duck.data = data
+	duck.pre_select_duck.connect(_on_duck_select.bind(duck))
 	%Ducks.add_child(duck)
 	duck.global_position = spawn
 	
 	return duck
+
+
+func _on_duck_select(duck: Duck) -> void:
+	if is_day:
+		return
+		
+	for d in %Ducks.get_children():
+		d.selected = false
 	
+	duck.selected = true
+	%SpeechBubble.set_text(duck.data.hint)
+		
 
 func _on_button_pressed() -> void:
 	is_day = not is_day
-	if is_day:
-		move_ducks_to_podium()
-		$TimeTransition.play("day")
-	else:
-		# FIXME: remove temp code
-		get_tree().reload_current_scene()
-		$TimeTransition.play("night")
 		
 		
 func move_ducks_to_podium() -> void:

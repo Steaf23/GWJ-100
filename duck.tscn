@@ -26,11 +26,11 @@ _surfaces = [{
 }]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v1dtq"]
-height = 1.3945313
+height = 1.4765625
 
 [node name="Duck" type="CharacterBody3D" unique_id=1046121730]
 script = ExtResource("1_r8k62")
-movement_speed = 6.0
+movement_speed = 4000000.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1826361046]
 transform = Transform3D(0.75, 0, 0, 0, -3.278354e-08, -0.75, 0, 0.75, -3.278354e-08, 0, 0.24936676, 0)
@@ -41,15 +41,25 @@ unique_name_in_owner = true
 mesh = SubResource("ArrayMesh_v1dtq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2012075212]
-transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.24936676, 0)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.28012848, 0)
 shape = SubResource("CapsuleShape3D_v1dtq")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=483034867]
+[node name="TalkIndicator" type="MarginContainer" parent="." unique_id=483034867]
+unique_name_in_owner = true
 visible = false
-offset_right = 128.0
-offset_bottom = 128.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -604.0
+offset_top = -426.0
+offset_right = -554.0
+offset_bottom = -376.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=789002386]
+[node name="TextureRect" type="TextureRect" parent="TalkIndicator" unique_id=789002386]
 custom_maximum_size = Vector2(50, 50)
 layout_mode = 2
 texture = ExtResource("2_v1dtq")
@@ -57,6 +67,7 @@ texture = ExtResource("2_v1dtq")
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=643109344]
 target_desired_distance = 0.2
 avoidance_enabled = true
+debug_enabled = true
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

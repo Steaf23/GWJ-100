@@ -2,26 +2,45 @@ class_name Duck
 extends Node3D
 
 signal finished_move_podium()
+signal pre_select_duck()
 
 @export var desired_podium: Podium = null
-@export var movement_speed: float = 4.0
+@export var movement_speed: float = 100.0
 @onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
 var physics_delta: float
 
+var prev_pos: Vector3 = global_position
+
 var move_onto_podium: bool = false
 var data: DuckData = null
+var hovered: bool = false:
+	set(value):
+		hovered = value
+		if hovered:
+			await get_tree().process_frame
+			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+		else:
+			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		%Outline.visible = hovered
+			
+var selected: bool = false:
+	set(value): 
+		selected = value
+		%TalkIndicator.visible = selected
+
 
 func _ready() -> void:
-	%Outline.visible = false
+	hovered = false
 
 
 func _process(_delta: float) -> void:
-	$MarginContainer/TextureRect.position = screen_pos()
+	%TalkIndicator/TextureRect.position = screen_pos()
+		
 	
 	var next_pos = navigation_agent.get_next_path_position()
 	next_pos.y = global_position.y
 	if next_pos != global_position:
-		look_at(next_pos)
+		look_at(global_position + prev_pos.direction_to(global_position))
 
 
 func go_to_podium() -> void:
@@ -56,16 +75,24 @@ func screen_pos() -> Vector2i:
 
 
 func _on_mouse_entered() -> void:
-	%Outline.visible = true
+	hovered = true
 
 
 func _on_mouse_exited() -> void:
-	%Outline.visible = false
+	hovered = false
 
 
 func _on_velocity_computed(safe_velocity: Vector3) -> void:
+	prev_pos = global_position
 	global_position = global_position.move_toward(global_position + safe_velocity, physics_delta)
 
 
 func _on_navigation_agent_3d_navigation_finished() -> void:
 	move_onto_podium = true
+
+
+func _on_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if not data.has_hint():
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+		pre_select_duck.emit()
